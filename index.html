@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Number Tools — Core Python (Polished)</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+     html { font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
+  </style>
+</head>
+<body>
+    <div class="bg-anim" aria-hidden="true">
+        <div class="blob b1"></div>
+        <div class="blob b2"></div>
+        <div class="blob b3"></div>
+
+     <!-- subtle animated grid with lines -->
+     <svg class="grid" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <defs>
+            <linearGradient id="g" x1="0" x2="1">
+                <stop offset="0%" stop-color="rgba(255,255,255,0.02)"/>
+                <stop offset="100%" stop-color="rgba(0,0,0,0.02)"/>
+            </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="100" height="100" fill="url(#g)"></rect>
+     </svg>
+   </div>
+
+  <main class="layout">
+    <header class="top">
+        <div class="brand hero">
+            <div class="hero-left">
+                <h1>Number Tools</h1>
+                <p class="tagline">Tiny lab. Big tricks. Run classic number algorithms on your own Python backend.</p>
+                <div class="hero-cta">
+                   <button id="quick-demo" class="btn ghost small">Try demo: 153 → Armstrong</button>
+                   <button id="view-source" class="btn ghost small">View code</button>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <div class="stat">
+                    <div class="stat-num">13</div>
+                    <div class="stat-label">Operations</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-num">0 deps</div>
+                    <div class="stat-label">Core Python only</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="content">
+      <aside class="menu-panel">
+        <h3 class="menu-title">Operations</h3>
+
+        <!-- Clean numbered list — no descriptions in the items -->
+        <ol class="menu-list" id="menu-list">
+          <li data-op="1"><strong>DigitCount</strong></li>
+          <li data-op="2"><strong>SeparateDigits</strong></li>
+          <li data-op="3"><strong>ReverseDigit</strong></li>
+          <li data-op="4"><strong>Palindrome</strong></li>
+          <li data-op="5"><strong>Perfect Number</strong></li>
+          <li data-op="6"><strong>Armstrong</strong></li>
+          <li data-op="7"><strong>Product Of Digits</strong></li>
+          <li data-op="8"><strong>Sum Of Digits</strong></li>
+          <li data-op="9"><strong>Spy Number</strong></li>
+          <li data-op="10"><strong>Factorial</strong></li>
+          <li data-op="11"><strong>Strong Number</strong></li>
+          <li data-op="12"><strong>Harshad / Niven</strong></li>
+          <li data-op="13"><strong>Neon</strong></li>
+        </ol>
+
+        <p class="hint">Tap an operation to view details & example on the right.</p>
+      </aside>
+
+      <main class="work-panel">
+        <form id="tool-form" class="form">
+          <div class="row">
+            <div class="field small">
+              <label for="number-input">Enter integer</label>
+              <input id="number-input" type="number" inputmode="numeric" placeholder="e.g. 153" required />
+            </div>
+
+            <div class="field small">
+              <label for="choice-select">Choose operation</label>
+              <select id="choice-select" required>
+                <option value="" disabled selected>— Select operation —</option>
+                <option value="1">1. DigitCount</option>
+                <option value="2">2. SeparateDigits</option>
+                <option value="3">3. ReverseDigit</option>
+                <option value="4">4. Palindrome</option>
+                <option value="5">5. Perfect Number</option>
+                <option value="6">6. Armstrong</option>
+                <option value="7">7. Product Of Digits</option>
+                <option value="8">8. Sum Of Digits</option>
+                <option value="9">9. Spy Number</option>
+                <option value="10">10. Factorial</option>
+                <option value="11">11. Strong Number</option>
+                <option value="12">12. Harshad / Niven</option>
+                <option value="13">13. Neon</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="op-card" class="op-card">
+            <h4 id="op-title">Operation description</h4>
+            <p id="op-desc">Select an operation to see a concise description, example and expected output.</p>
+
+            <div class="example">
+              <div><strong>Example input:</strong> <span id="op-example">—</span></div>
+              <div><strong>Expected output:</strong>
+                <pre id="op-expected">—</pre>
+              </div>
+            </div>
+
+            <div class="op-actions">
+              <button id="use-example" type="button" class="btn ghost">Use example</button>
+              <button id="explain-btn" type="button" class="btn ghost">Show full explanation</button>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn primary" type="submit">Run</button>
+            <button id="clear-btn" class="btn ghost" type="button">Clear</button>
+          </div>
+        </form>
+
+        <section id="result-panel" class="result-panel hidden">
+          <header class="result-header">
+            <h3>Result</h3>
+            <div class="result-controls">
+              <small id="result-meta"></small>
+              <button id="copy-btn" class="btn ghost small">Copy</button>
+            </div>
+          </header>
+
+          <pre id="result-content" class="result-content" aria-live="polite"></pre>
+        </section>
+
+        <div id="error-box" class="error-box hidden" role="alert"></div>
+      </main>
+    </section>
+
+    <footer class="foot">
+      <small>Core Python logic executed via a tiny Python server — no Flask required.</small>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
