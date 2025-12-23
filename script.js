@@ -92,7 +92,7 @@ form.addEventListener("submit", async (e) => {
   if (numberValue === "") { showError("Please enter an integer."); return; }
 
   try {
-    const resp = await fetch("/api/run", {
+    const resp = await fetch("https://rajlaxmi21.pythonanywhere.com/api/run", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ number: numberValue, choice: choiceValue })
@@ -209,5 +209,4 @@ if (quickDemo) quickDemo.addEventListener('click', () => {
 
 // init
 showOperation(null);
-
 
