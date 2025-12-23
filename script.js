@@ -92,32 +92,30 @@ form.addEventListener("submit", async (e) => {
   if (numberValue === "") { showError("Please enter an integer."); return; }
 
   try {
-    const resp = await fetch("https://rajlaxmi21.pythonanywhere.com/api/run", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ number: numberValue, choice: choiceValue })
-    });
-    const data = await resp.json();
-    if (!resp.ok) { showError(data.error || "Server error"); return; }
+  const resp = await fetch("https://rajlaxmi21.pythonanywhere.com/api/run", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      number: numberValue,
+      choice: choiceValue
+    })
+  });
 
-    const msg = data.message || "";
-    if (choiceValue === "2") {
-      // show digits vertically if separate-digits
-      const after = msg.split(":").slice(1).join(":").trim();
-      if (after) {
-        const parts = after.split(/\s+/).filter(Boolean);
-        resultContent.textContent = parts.join("\n");
-      } else resultContent.textContent = msg;
-    } else {
-      resultContent.textContent = msg;
-    }
-
-    resultMeta.textContent = `Input: ${data.input} — Operation: ${data.choice}`;
-    resultPanel.classList.remove("hidden");
-    resultPanel.scrollIntoView({ behavior: "smooth", block: "center" });
-  } catch (err) {
-    showError(err.message || "Network error");
+  const data = await resp.json();
+  if (!resp.ok) {
+    showError(data.error || "Server error");
+    return;
   }
+
+  const msg = data.message || "";
+  resultContent.textContent = msg;
+  resultMeta.textContent = `Input: ${data.input} — Operation: ${data.choice}`;
+  resultPanel.classList.remove("hidden");
+
+} catch (err) {
+  showError("Backend not reachable. Please try again.");
+}
+
 });
 
 copyBtn.addEventListener("click", () => {
